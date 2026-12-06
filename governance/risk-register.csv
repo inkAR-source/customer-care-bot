@@ -1,0 +1,8 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R-01,Prompt injection: user message overrides system instructions or extracts hidden prompt,High,High,High,Input filtering; separate system and user roles; limit model permissions; red-team tests,Security Engineer
+R-02,Sensitive information disclosure: customer PII (email/phone) is sent to the external AI model,High,High,High,Mask PII in privacy.py before model call; log only masked data,Data Protection Officer
+R-03,Incorrect or hallucinated AI responses given to customers,Medium,Medium,Medium,AI-generated label on every answer; periodic quality review; escalation path to human agent,Product Owner
+R-04,Lack of human oversight for financial/legal/medical decisions,Medium,High,High,Rule-based triggers in human_review.py; PENDING_REVIEW status; no automated final decision,Compliance Officer
+R-05,Unauthorized access to audit logs or conversation data,Low,High,Medium,Restrict log file permissions; no secrets in logs; role-based access in production,IT Administrator
+R-06,Missing or tampered audit trail prevents incident investigation,Low,Medium,Low,Append-only JSONL logs with timestamps; CI tests verify required events,DevOps Engineer
+R-07,PII detection misses unusual formats (false negatives) or masks non-PII (false positives),Medium,Medium,Medium,Extend regex patterns; add tests for new formats; consider NER-based detection,ML Engineer
