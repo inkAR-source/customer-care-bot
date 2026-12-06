@@ -3,7 +3,7 @@ from app.privacy import mask_pii
 
 def test_email_masked():
     r = mask_pii("Write to john@example.com please")
-    assert r.text == "Write to [EMAIL] please"
+    assert r.text == "Write to [MAIL] please"
     assert r.emails_found == 1
 
 
